@@ -22,6 +22,9 @@ function validate(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be exactly one line");
   }
+  if (line !== line.trim() || line.includes("\t") || line.includes("  ")) {
+    throw new Error("entry must use single spaces with no tabs or padding");
+  }
   const chars = [...line].length;
   if (chars < MIN_CHARS || chars > MAX_CHARS) {
     throw new Error(`entry is ${chars} chars, gate allows ${MIN_CHARS}-${MAX_CHARS}`);
